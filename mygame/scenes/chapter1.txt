@@ -1,0 +1,100 @@
+*label start
+
+Chapter 1: The Beginning
+
+You find yourself standing at a crossroads. The sun is setting, casting long shadows across the dusty path.
+
+To the north, you see the lights of a small village.
+To the east, a dark forest looms ominously.
+To the west, the road leads to distant mountains.
+
+*choice
+    #Head to the village
+        *set gold +10
+        You walk towards the village. The locals are friendly and give you 10 gold for helping with some chores.
+        *goto village
+    #Enter the dark forest
+        *set health -20
+        You venture into the forest. It's darker than expected, and you stumble, hurting yourself. You lose 20 health.
+        *goto forest
+    #Travel towards the mountains
+        *set strength +5
+        The mountain path is challenging but rewarding. The exercise increases your strength by 5!
+        *goto mountains
+
+*label village
+
+You arrive at the cozy village. An old man approaches you.
+
+"Welcome, traveler! We don't get many visitors these days."
+
+*choice
+    #Ask about local quests
+        "There's been strange noises from the forest lately. Perhaps you could investigate?"
+        *goto end_chapter
+    #Rest at the inn
+        You spend some gold to rest comfortably.
+        *set gold -5
+        *set health +30
+        After a good night's rest, you feel refreshed! Health +30.
+        *goto end_chapter
+
+*label forest
+
+The forest is dense and mysterious. You hear strange sounds all around you.
+
+Suddenly, a wolf appears on the path ahead!
+
+*choice
+    #Fight the wolf
+        *if strength >= 15
+            Your strength allows you to defeat the wolf easily!
+            *set gold +25
+            You find 25 gold in an abandoned camp nearby.
+            *goto end_chapter
+        *else
+            The wolf is too strong! You barely escape.
+            *set health -15
+            *goto end_chapter
+    #Try to sneak past
+        You carefully make your way around the wolf.
+        *goto end_chapter
+    #Run away!
+        You turn and flee back to safety.
+        *goto start
+
+*label mountains
+
+The mountain air is crisp and invigorating. You climb higher and discover a small cave.
+
+*choice
+    #Explore the cave
+        Inside, you find an old treasure chest!
+        *set gold +50
+        You found 50 gold!
+        *goto end_chapter
+    #Continue climbing
+        *set strength +3
+        The continued exercise builds your muscles. Strength +3!
+        *goto end_chapter
+    #Head back down
+        You decide not to risk it and return to the crossroads.
+        *goto start
+
+*label end_chapter
+
+Your adventure continues...
+
+Current Status:
+*line_break
+- Health: ${health}
+*line_break
+- Gold: ${gold}
+*line_break
+- Strength: ${strength}
+
+*choice
+    #Continue to the next chapter
+        *finish
+    #Return to the crossroads
+        *goto start

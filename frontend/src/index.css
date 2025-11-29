@@ -1,0 +1,186 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    /* Dark theme (Catppuccin Mocha) - default */
+    :root,
+    .theme-dark {
+        --color-base: #1e1e2e;
+        --color-mantle: #181825;
+        --color-crust: #11111b;
+        --color-surface0: #313244;
+        --color-surface1: #45475a;
+        --color-surface2: #585b70;
+        --color-overlay0: #6c7086;
+        --color-overlay1: #7f849c;
+        --color-text: #cdd6f4;
+        --color-subtext0: #a6adc8;
+        --color-subtext1: #bac2de;
+        --color-lavender: #b4befe;
+        --color-blue: #89b4fa;
+        --color-sapphire: #74c7ec;
+        --color-sky: #89dceb;
+        --color-teal: #94e2d5;
+        --color-green: #a6e3a1;
+        --color-yellow: #f9e2af;
+        --color-peach: #fab387;
+        --color-maroon: #eba0ac;
+        --color-red: #f38ba8;
+        --color-mauve: #cba6f7;
+        --color-pink: #f5c2e7;
+        --color-flamingo: #f2cdcd;
+        --color-rosewater: #f5e0dc;
+    }
+
+    /* Light theme (Catppuccin Latte) */
+    .theme-light {
+        --color-base: #eff1f5;
+        --color-mantle: #e6e9ef;
+        --color-crust: #dce0e8;
+        --color-surface0: #ccd0da;
+        --color-surface1: #bcc0cc;
+        --color-surface2: #acb0be;
+        --color-overlay0: #9ca0b0;
+        --color-overlay1: #8c8fa1;
+        --color-text: #4c4f69;
+        --color-subtext0: #6c6f85;
+        --color-subtext1: #5c5f77;
+        --color-lavender: #7287fd;
+        --color-blue: #1e66f5;
+        --color-sapphire: #209fb5;
+        --color-sky: #04a5e5;
+        --color-teal: #179299;
+        --color-green: #40a02b;
+        --color-yellow: #df8e1d;
+        --color-peach: #fe640b;
+        --color-maroon: #e64553;
+        --color-red: #d20f39;
+        --color-mauve: #8839ef;
+        --color-pink: #ea76cb;
+        --color-flamingo: #dd7878;
+        --color-rosewater: #dc8a78;
+    }
+
+    /* Sepia theme (warm reading) */
+    .theme-sepia {
+        --color-base: #f4ecd8;
+        --color-mantle: #ebe3cf;
+        --color-crust: #e2d9c5;
+        --color-surface0: #d9cfb8;
+        --color-surface1: #cfc5ab;
+        --color-surface2: #c5bb9e;
+        --color-overlay0: #9a9283;
+        --color-overlay1: #7a7265;
+        --color-text: #433422;
+        --color-subtext0: #5c4d3a;
+        --color-subtext1: #4d3f2f;
+        --color-lavender: #6366a1;
+        --color-blue: #2563a1;
+        --color-sapphire: #1a7a8c;
+        --color-sky: #0891a2;
+        --color-teal: #0d7377;
+        --color-green: #3d7a32;
+        --color-yellow: #b8860b;
+        --color-peach: #c65d07;
+        --color-maroon: #a13d48;
+        --color-red: #a11d33;
+        --color-mauve: #6b2fb8;
+        --color-pink: #b85c9e;
+        --color-flamingo: #a85a5a;
+        --color-rosewater: #a86d5f;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        background-color: var(--color-base);
+        color: var(--color-text);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background-color: var(--color-mantle);
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background-color: var(--color-surface1);
+        border-radius: 9999px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background-color: var(--color-surface2);
+    }
+}
+
+@layer components {
+    .btn-primary {
+        @apply bg-blue text-base font-semibold px-6 py-3 rounded-lg 
+           hover:bg-lavender transition-colors duration-200
+           focus:outline-none focus:ring-2 focus:ring-blue focus:ring-offset-2 focus:ring-offset-base;
+    }
+
+    .btn-secondary {
+        @apply bg-surface0 text-text font-medium px-6 py-3 rounded-lg
+           hover:bg-surface1 transition-colors duration-200
+           focus:outline-none focus:ring-2 focus:ring-surface1 focus:ring-offset-2 focus:ring-offset-base;
+    }
+
+    .choice-button {
+        @apply w-full text-left bg-surface0 text-text px-5 py-4 rounded-lg
+           hover:bg-surface1 transition-all duration-200
+           focus:outline-none focus:ring-2 focus:ring-blue focus:ring-offset-2 focus:ring-offset-base
+           cursor-pointer border border-transparent hover:border-surface2;
+    }
+
+    .input-field {
+        @apply w-full bg-surface0 text-text px-4 py-3 rounded-lg
+           border border-surface1 
+           focus:outline-none focus:border-blue focus:ring-1 focus:ring-blue
+           placeholder:text-overlay0;
+    }
+
+    .story-text {
+        @apply font-serif text-lg leading-relaxed text-text;
+    }
+
+    .story-text strong,
+    .story-text b {
+        @apply font-bold text-pink;
+    }
+
+    .story-text em,
+    .story-text i {
+        @apply italic text-subtext1;
+    }
+}
+
+@layer utilities {
+    .animate-bounce-in {
+        animation: bounce-in 0.5s ease-out;
+    }
+
+    @keyframes bounce-in {
+        0% {
+            opacity: 0;
+            transform: translate(-50%, 100%) scale(0.8);
+        }
+        50% {
+            transform: translate(-50%, -10%) scale(1.02);
+        }
+        100% {
+            opacity: 1;
+            transform: translate(-50%, 0) scale(1);
+        }
+    }
+}

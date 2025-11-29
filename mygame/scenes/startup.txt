@@ -1,0 +1,52 @@
+*title Sample Game
+*author Your Name
+*ifid 12345678-1234-1234-1234-123456789ABC
+
+*scene_list
+    startup
+    chapter1
+
+*create name "Hero"
+*create health 100
+*create gold 50
+*create strength 10
+
+Welcome to the Sample Game!
+
+This is a minimal example to demonstrate the ChoiceScript Python Engine.
+
+*page_break
+
+What is your name?
+
+*input_text name
+
+Hello, ${name}! Your adventure begins now.
+
+You have:
+*line_break
+- ${health} Health
+*line_break
+- ${gold} Gold
+*line_break
+- ${strength} Strength
+
+*choice
+    #Begin my adventure!
+        *goto_scene chapter1
+    #Check my stats first
+        *goto stats_check
+
+*label stats_check
+
+Your current stats:
+*line_break
+Health: ${health}
+*line_break
+Gold: ${gold}
+*line_break
+Strength: ${strength}
+
+*choice
+    #Now let's begin!
+        *goto_scene chapter1

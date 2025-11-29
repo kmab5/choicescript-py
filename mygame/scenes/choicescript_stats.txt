@@ -1,0 +1,7 @@
+*label stats_screen
+
+*stat_chart
+    text name Name
+    percent health Health
+    text gold Gold
+    text strength Strength
